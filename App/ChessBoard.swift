@@ -63,6 +63,7 @@ struct ChessBoard: View {
             .aspectRatio(1, contentMode: .fit)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("chess-\(position.row)-\(position.column)")
         .accessibilityLabel(piece.map { "Player \($0.player.rawValue + 1) \(name($0.kind))" } ?? "Empty")
         .accessibilityHint("Row \(position.row + 1), column \(position.column + 1)")
     }

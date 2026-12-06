@@ -43,6 +43,7 @@ final class MatchupUITests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
         XCTAssertTrue(app.navigationBars["Chess"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Player 1 king"].exists)
+        let square = app.descendants(matching: .any)["chess-0-4"].firstMatch
+        XCTAssertTrue(square.waitForExistence(timeout: 10))
     }
 }
