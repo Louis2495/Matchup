@@ -1,0 +1,19 @@
+name: Validate Matchup
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test gameplay rules
+        run: swift test
+      - name: Build for the iOS simulator
+        run: xcodebuild -project Matchup.xcodeproj -scheme Matchup -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
