@@ -232,6 +232,7 @@ struct MatchView: View {
                             .aspectRatio(1, contentMode: .fit)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("grid-\(row)-\(column)")
                         .accessibilityLabel(owner.map { names[$0.rawValue] } ?? "Empty")
                         .accessibilityHint(game == .connect ? "Drop in column \(column + 1)" : "Row \(row + 1), column \(column + 1)")
                     }

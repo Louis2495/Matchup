@@ -33,7 +33,7 @@ xcodebuild -project Matchup.xcodeproj -scheme Matchup \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-CI runs both commands on macOS. Unit tests cover representative board wins and draws, chess special moves, checkers captures, fleet setup and sinking, backgammon movement, timers, physics, quiz scoring, and the match history format.
+CI runs both commands on macOS, then launches the iPhone simulator for two smoke tests. To run those tests locally, select an installed iPhone simulator and press Command-U in Xcode. Unit tests cover representative board wins and draws, chess special moves, checkers captures, fleet setup and sinking, backgammon movement, timers, physics, quiz scoring, and the match history format.
 
 ## Release follow-through
 

@@ -338,6 +338,7 @@ struct RootView: View {
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 21))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("game-\(game.rawValue)")
             }
         }
     }
