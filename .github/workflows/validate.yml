@@ -12,8 +12,27 @@ jobs:
   test-and-build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Test gameplay rules
-        run: swift test
+        shell: bash
+        run: |
+          if ! swift test > "$RUNNER_TEMP/matchup-tests.log" 2>&1; then
+            cat "$RUNNER_TEMP/matchup-tests.log"
+            grep -E 'error:|failed' "$RUNNER_TEMP/matchup-tests.log" | head -30 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/matchup-tests.log"
       - name: Build for the iOS simulator
-        run: xcodebuild -project Matchup.xcodeproj -scheme Matchup -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          if ! xcodebuild -project Matchup.xcodeproj -scheme Matchup -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/matchup-ios.log" 2>&1; then
+            cat "$RUNNER_TEMP/matchup-ios.log"
+            grep -E 'error:|failed' "$RUNNER_TEMP/matchup-ios.log" | head -30 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/matchup-ios.log"
