@@ -140,11 +140,11 @@ enum Game: String, Identifiable, CaseIterable, Codable {
     }
     var color: Color {
         switch self {
-        case .airHockey, .categories, .wouldRather, .movies, .ticTacToe, .trueFalse, .drawGuess, .reflexDuel: return Color(red: 0.97, green: 0.52, blue: 0.65)
-        case .pong, .unscramble, .rank, .music, .connect, .science, .copyDrawing, .memoryFlash: return Color(red: 0.68, green: 0.62, blue: 0.99)
-        case .miniGolf, .twenty, .debate, .movieEmoji, .checkers, .general, .pictionary, .colorReflex: return Color(red: 0.99, green: 0.74, blue: 0.30)
-        case .pool, .longest, .sports, .dots, .geography, .oneLine, .reaction: return Color(red: 0.42, green: 0.84, blue: 0.70)
-        case .twoTruths, .hangman, .history, .mancala, .math, .completeDrawing: return Color(red: 1, green: 0.59, blue: 0.38)
+        case .backgammon, .airHockey, .categories, .wouldRather, .movies, .ticTacToe, .trueFalse, .drawGuess, .reflexDuel: return Color(red: 0.97, green: 0.52, blue: 0.65)
+        case .logos, .pong, .unscramble, .rank, .music, .connect, .science, .copyDrawing, .memoryFlash: return Color(red: 0.68, green: 0.62, blue: 0.99)
+        case .quotes, .miniGolf, .twenty, .debate, .movieEmoji, .checkers, .general, .pictionary, .colorReflex: return Color(red: 0.99, green: 0.74, blue: 0.30)
+        case .shapes, .pool, .longest, .sports, .dots, .geography, .oneLine, .reaction: return Color(red: 0.42, green: 0.84, blue: 0.70)
+        case .songs, .twoTruths, .hangman, .history, .mancala, .math, .completeDrawing: return Color(red: 1, green: 0.59, blue: 0.38)
         case .knowYou, .battleship, .chess, .flags, .reversi, .gomoku, .stopTimer: return Color(red: 0.49, green: 0.78, blue: 0.99)
         }
     }
